@@ -1,0 +1,62 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  background: #f4f4f9;
+  color: #333;
+}
+
+h2 {
+  color: #222;
+  text-align: center;
+}
+
+textarea, input, button, select {
+  margin: 5px;
+  padding: 6px;
+  font-size: 15px;
+}
+
+#output {
+  background: #eef;
+  padding: 10px;
+  border-radius: 8px;
+  min-height: 40px;
+}
+
+svg {
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  background: white;
+  margin-top: 10px;
+}
+
+.state {
+  fill: #f0f0f0;
+  stroke: #333;
+  stroke-width: 2;
+}
+
+.state.accept {
+  stroke: green;
+  stroke-width: 3;
+}
+
+.state.active {
+  fill: yellow;
+}
+
+.arrow {
+  stroke: #333;
+  stroke-width: 1.5;
+  marker-end: url(#arrowhead);
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th {
+  background: #333;
+  color: white;
+}

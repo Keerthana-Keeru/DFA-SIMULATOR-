@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DFA Simulator (Interactive)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>🧩 DFA Simulator (Interactive)</h2>
+
+  <section>
+    <h3>Define DFA</h3>
+    <label>DFA Name:</label>
+    <input id="dfaName" placeholder="Example: endsWith01"><br>
+    <textarea id="dfaDef" rows="8" cols="60">
+{
+  "states": ["q0", "q1", "q2"],
+  "alphabet": ["0", "1"],
+  "start": "q0",
+  "accept": ["q2"],
+  "transitions": {
+    "q0": {"0": "q0", "1": "q1"},
+    "q1": {"0": "q2", "1": "q1"},
+    "q2": {"0": "q0", "1": "q1"}
+  }
+}
+    </textarea><br>
+    <button onclick="saveDFA()">💾 Save DFA</button>
+    <button onclick="listDFAs()">📂 List DFAs</button>
+    <select id="dfaList"></select>
+    <button onclick="loadDFA()">🔄 Load</button>
+  </section>
+
+  <section>
+    <h3>Simulate</h3>
+    <label>Input String:</label>
+    <input id="inputStr" placeholder="e.g., 110"><br>
+    <button onclick="simulate()">▶ Run DFA</button>
+  </section>
+
+  <section>
+    <h3>Result:</h3>
+    <pre id="output"></pre>
+  </section>
+
+  <section>
+    <h3>Transition Table:</h3>
+    <table id="transitionTable" border="1" cellpadding="8"></table>
+  </section>
+
+  <section>
+    <h3>DFA Diagram:</h3>
+    <svg id="dfaDiagram" width="600" height="400">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7"
+                refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+        </marker>
+      </defs>
+    </svg>
+  </section>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
